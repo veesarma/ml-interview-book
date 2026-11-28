@@ -206,6 +206,13 @@ mjx-container{overflow-x:auto; overflow-y:hidden; max-width:100%}
 }
 #TOC > ul{margin:0; padding-left:1.1rem}
 #TOC li{margin:.2rem 0}
+.quick{margin:.9rem 0; font-size:.86rem; line-height:2}
+.quick b{display:inline-block; min-width:6.5rem; color:var(--ink-3); font-weight:600;
+  font-size:.72rem; letter-spacing:.06em; text-transform:uppercase}
+.quick a{display:inline-block; padding:.22rem .6rem; margin:0 .25rem .25rem 0;
+  border:1px solid var(--line); border-radius:999px; text-decoration:none;
+  color:var(--ink); background:var(--surface)}
+.quick a:hover{border-color:var(--accent); color:var(--accent)}
 .landing-parts{display:grid; gap:.9rem; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); margin:2rem 0}
 .landing-parts a{
   display:block; text-decoration:none; padding:.9rem 1rem;
@@ -425,11 +432,33 @@ def main() -> int:
         f'<a href="{f}"><b>{html.escape(t)}</b>'
         f'<span>{len(chapters[f])} chapter{"s" if len(chapters[f]) != 1 else ""}</span></a>'
         for f, t, _ in files)
+    # Deep links into a part page are not addressable from outside the artifact,
+    # so anything worth reaching in one click has to be on the landing page.
+    def quick(label: str, anchor: str) -> str:
+        target = anchor_of.get(anchor)
+        return f'<a href="{target}#{anchor}">{html.escape(label)}</a>' if target else ""
+
+    loops = [("Verkada", "part22-live-loops-01-verkada"),
+             ("Anduril", "part22-live-loops-02-anduril"),
+             ("Uber Maps", "part22-live-loops-03-uber-maps"),
+             ("Niantic Spatial", "part22-live-loops-04-niantic-spatial"),
+             ("Applied Intuition", "part22-live-loops-05-applied-intuition"),
+             ("GM Embodied AI", "part22-live-loops-06-gm-embodied-ai")]
+    entries = [("Start here", "book-start-here"), ("Concept index", "book-concept-index")]
+    quick_rows = ""
+    entry_links = " ".join(quick(l, a) for l, a in entries if quick(l, a))
+    if entry_links:
+        quick_rows += f'<p class="quick"><b>Start</b> {entry_links}</p>'
+    loop_links = " ".join(quick(l, a) for l, a in loops if quick(l, a))
+    if loop_links:
+        quick_rows += f'<p class="quick"><b>Live loops</b> {loop_links}</p>'
+
     landing = f"""<h1>The ML Interview Book</h1>
 <p>From first principles to the frontier, for staff-level ML interviews.
 {total_chapters} chapters across {len(files)} parts: the mathematics, from-scratch
 implementations with every tensor shape written down, the systems trade-offs, ML
 system design, and what companies actually published about how they built it.</p>
+{quick_rows}
 <p>Use the sidebar to jump to any chapter. Press <code>/</code> to filter by name.</p>
 <div class="landing-parts">{cards}</div>"""
     (OUT / "index.html").write_text(
