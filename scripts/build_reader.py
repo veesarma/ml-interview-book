@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "build" / "ML-Interview-Book.md"
 OUT = ROOT / "build" / "reader"
 FIGS = ROOT / "docs" / "assets" / "figures"
+ANIM = ROOT / "docs" / "assets" / "anim"
 MATHJAX = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"
 
 CSS = """
@@ -141,6 +142,7 @@ article > *{grid-column:2; min-width:0}
 article > pre,
 article > .table-wrap,
 article > img,
+article > figure,
 article > .landing-parts{
   grid-column:1/-1;
   width:min(72rem,100%);
@@ -188,6 +190,13 @@ th,td{text-align:left; padding:.5rem .7rem; border-bottom:1px solid var(--line);
 th{font-weight:600; font-size:.78rem; letter-spacing:.03em; text-transform:uppercase; color:var(--ink-2)}
 tbody tr:hover{background:var(--surface)}
 img{max-width:100%; height:auto; display:block; margin:1.5rem 0; border:1px solid var(--line); border-radius:5px}
+figure.anim{margin:2rem 0; padding:0}
+figure.anim video{width:100%; height:auto; display:block; background:#fff;
+  border:1px solid var(--line); border-radius:6px}
+figure.anim img{margin:0; border-radius:6px}
+figure.anim figcaption{margin-top:.65rem; font-size:.84rem; line-height:1.55;
+  color:var(--ink-2); max-width:44rem}
+figure.anim figcaption strong{color:var(--ink)}
 hr{border:0; border-top:1px solid var(--line); margin:2.4rem 0}
 mjx-container{overflow-x:auto; overflow-y:hidden; max-width:100%}
 #TOC{
@@ -403,6 +412,10 @@ def main() -> int:
              f"--mathjax={MATHJAX}", "--highlight-style", "tango"],
             check=True, capture_output=True, text=True, cwd=ROOT).stdout
         frag = re.sub(r'src="(?:[^"]*/)?([^"/]+\.(?:png|jpg|jpeg|gif|svg))"', r'src="figures/\1"', frag)
+        # animations: the clip, its poster, and the "still frames" link
+        frag = re.sub(r'src="(?:[^"]*/)?([^"/]+\.mp4)"', r'src="anim/\1"', frag)
+        frag = re.sub(r'poster="(?:[^"]*/)?([^"/]+\.png)"', r'poster="figures/\1"', frag)
+        frag = re.sub(r'href="(?:[^"]*/)?assets/figures/([^"/]+\.png)"', r'href="figures/\1"', frag)
         frag = re.sub(r"(<table[\s\S]*?</table>)", r'<div class="table-wrap">\1</div>', frag)
         page = shell(f"{title} | The ML Interview Book", f"<h1>{html.escape(title)}</h1>\n" + frag, fname)
         (OUT / fname).write_text(page, encoding="utf-8")
@@ -428,8 +441,16 @@ system design, and what companies actually published about how they built it.</p
     for p in FIGS.glob("*.png"):
         shutil.copy(p, figs / p.name)
 
+    # The <video> sources sit beside the pages, same as the posters.
+    anims = OUT / "anim"
+    anims.mkdir(exist_ok=True)
+    n_anim = 0
+    for p in ANIM.glob("*.mp4"):
+        shutil.copy(p, anims / p.name)
+        n_anim += 1
+
     big = max((f.stat().st_size, f.name) for f in OUT.glob("*.html"))
-    print(f"\n{len(files)+1} pages, {len(list(figs.iterdir()))} figures")
+    print(f"\n{len(files)+1} pages, {len(list(figs.iterdir()))} figures, {n_anim} animations")
     print(f"largest page {big[0]/1e6:.2f} MB ({big[1]})")
     return 0
 

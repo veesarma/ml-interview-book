@@ -169,6 +169,27 @@ def dedent_block(lines: list[str], indent: int) -> list[str]:
             for l in lines]
 
 
+ANIM_FIGURE = re.compile(
+    r'<figure class="anim"[^>]*>\s*'
+    r'.*?poster="([^"]+)".*?'
+    r'<figcaption>\s*<strong>Watch it\.</strong>\s*(.*?)\s*'
+    r'<a href="[^"]*">[^<]*</a>\.\s*</figcaption>\s*</figure>',
+    re.S)
+
+
+def convert_animations(text: str) -> str:
+    """A <video> prints as nothing, so the book gets the storyboard instead.
+
+    The still frames carry the same beats as the clip, numbered, which is what
+    the EPUB and the PDF can show and what a reader can copy onto paper.
+    """
+    def swap(m: re.Match) -> str:
+        poster, caption = m.group(1), " ".join(m.group(2).split())
+        return f"![{caption}]({poster})"
+
+    return ANIM_FIGURE.sub(swap, text)
+
+
 def convert_blocks(text: str) -> str:
     """Admonitions and content tabs into plain Markdown pandoc understands."""
     lines = text.splitlines()
@@ -282,7 +303,10 @@ def chapter_id(path: Path) -> str:
     return f"{parent}-{path.stem}".lower()
 
 
-def assemble(only: str | None) -> str:
+def assemble(only: str | None, keep_anim: bool = False) -> str:
+    """keep_anim leaves <video> figures intact, which is what the web reader
+    wants. The EPUB and the PDF cannot play a video, so they get the storyboard
+    image instead."""
     parts: list[str] = []
     seen_part = ""
     for label, path in read_nav():
@@ -293,6 +317,8 @@ def assemble(only: str | None) -> str:
             seen_part = label
         text = path.read_text(encoding="utf-8")
         text = expand_snippets(text)
+        if not keep_anim:
+            text = convert_animations(text)
         text = convert_blocks(text)
         text = rewrite_links(text, path)
         # every chapter heading drops one level so the part heading owns the level above
@@ -336,7 +362,7 @@ def main() -> int:
 
     BUILD.mkdir(exist_ok=True)
     print("Assembling chapters in nav order ...")
-    body = assemble(args.part)
+    body = assemble(args.part, keep_anim=args.assemble_only)
     stem = f"ML-Interview-Book{'-' + args.part if args.part else ''}"
     src = BUILD / f"{stem}.md"
     meta = (

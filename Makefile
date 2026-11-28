@@ -26,6 +26,12 @@ references:
 contents:
 	python scripts/build_contents.py
 
+visuals:
+	@python3 scripts/build_visuals.py
+
+visuals-list:
+	@python3 scripts/build_visuals.py --list
+
 figures:
 	@for f in figures/*.py; do echo "→ $$f"; python $$f || exit 1; done
 

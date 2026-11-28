@@ -22,9 +22,20 @@
 - Modern LLM notes: $\beta_2 = 0.95$ (faster reaction to variance shifts than 0.999), $\epsilon = 10^{-8}$ (or $10^{-5}$ for stability), decoupled $\lambda = 0.1$, clip $1.0$, $\mu$P for LR transfer across widths, Muon/Shampoo as matrix-aware preconditioners.
 - In production: Llama 2 (AdamW $\beta_2{=}0.95$, clip 1.0, 2000-step warmup, cosine to 10%), OLMo 2 (stability fixes, z-loss, QK-norm), DeepSeek-V3 (WSD-style multi-stage schedule), Goyal et al. (linear scaling + warmup to 8k batch), Kingma & Ba, Loshchilov & Hutter.
 
-## 1. Intuition first
+## 1. See it first
 
-Take the most honest toy problem in optimization: the anisotropic quadratic
+Before any of the algebra: descent is a ball on a surface, the gradient is the
+direction that goes *up*, and the step size decides whether you arrive or overshoot.
+Watch those three facts happen on the simplest bowl there is, $f(w) = \tfrac12 w^2$,
+where the slope is just $w$.
+
+--8<-- "snippets/anim/part01_descent.md"
+
+Panel 4 and panel 5 are the whole of learning-rate tuning. Same rule, same starting
+point, one number changed: $\eta = 0.45$ walks in, $\eta = 2.4$ walks out. Panel 6 says
+exactly where the boundary is, and §2 derives it.
+
+Now the version with the detail that makes it hard. Take the anisotropic quadratic
 
 $$
 f(x) = \tfrac12\big(1\cdot x_1^2 + 25\cdot x_2^2\big), \qquad \nabla f = (x_1,\ 25x_2).
