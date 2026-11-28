@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import shutil
 import subprocess
 import sys
@@ -144,6 +145,14 @@ def storyboard(mp4: Path, entry: dict, dest: Path, tmp: Path) -> None:
 
     total = duration(mp4)
     beats = entry["beats"]
+    if beats in (None, "auto", []):
+        # A scene that calls self.mark() reports exactly where its frames settle,
+        # which beats guessing timestamps and re-rendering to check.
+        reported = WORK / "beats" / f"{entry['scene']}.json"
+        if reported.is_file():
+            marks = json.loads(reported.read_text(encoding="utf-8"))
+            beats = [m["t"] for m in marks]
+            entry.setdefault("_labels", [m["label"] for m in marks])
     if not beats:
         n = min(entry["cols"], 4)
         beats = [total * (i + 0.9) / n for i in range(n)]

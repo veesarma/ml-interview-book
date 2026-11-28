@@ -11,6 +11,9 @@ runs, or inherit from `BookScene`, which does it for you.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from manim import BLACK, WHITE, Scene, Text, VGroup, config
 
 # tab10, so an animation and a matplotlib figure in the same chapter agree.
@@ -37,12 +40,34 @@ def setup() -> None:
 
 
 class BookScene(Scene):
-    """A Scene that renders on white with dark default strokes."""
+    """A Scene that renders on white with dark default strokes.
+
+    Call `self.mark("what this beat shows")` whenever the frame has settled into
+    a state worth putting in the storyboard. The scene writes those timestamps
+    out when it finishes, and the build script reads them, so storyboard panels
+    land on finished frames instead of on guessed timestamps mid-transition.
+    """
 
     def __init__(self, **kwargs) -> None:
         setup()
         super().__init__(**kwargs)
         self.camera.background_color = WHITE
+        self._beats: list[dict] = []
+
+    def mark(self, label: str = "") -> None:
+        """Record the current time as a storyboard beat."""
+        # renderer.time is the elapsed animation time, which is exactly what
+        # ffmpeg needs to seek to.
+        t = float(getattr(self.renderer, "time", 0.0))
+        self._beats.append({"t": round(t, 3), "label": label})
+
+    def tear_down(self) -> None:
+        if self._beats:
+            out = Path(__file__).resolve().parent.parent / "media" / "beats"
+            out.mkdir(parents=True, exist_ok=True)
+            (out / f"{type(self).__name__}.json").write_text(
+                json.dumps(self._beats, indent=1), encoding="utf-8")
+        super().tear_down()
 
     def ink(self, *mobjects):
         """Force dark stroke and fill on things that default to white."""
