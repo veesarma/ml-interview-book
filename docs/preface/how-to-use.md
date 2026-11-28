@@ -1,5 +1,8 @@
 # How to use this book
 
+> The long version. If you only want to know what to read next,
+> [Start here](../start-here.md) answers that in one table.
+
 This book has one reader: you, a senior or staff ML engineer who wants to walk into
 an interview at an autonomy company, a consumer-ranking company, a fintech, or a
 frontier lab and be able to move freely between an equation, the code that
@@ -8,21 +11,7 @@ the evaluation that decides whether it shipped, and the production case study th
 shows who bet on it. That is a lot of ground. This preface tells you how the book is
 built so you can spend your hours where they pay off.
 
-## 1. The three standards
-
-Every technical chapter is held to the same three bars. When a topic fails one of
-them, the chapter says so rather than hiding it.
-
-| Standard | The bar you should be able to meet after the chapter | What it looks like in an interview |
-|---|---|---|
-| **Math** | Derive the important equations at a whiteboard without gaps, state the assumptions, and say what the result *means*. | "Show me why the gradient of softmax cross-entropy is $p - y$." "Why $1/\sqrt{d_k}$?" |
-| **Code** | Implement the core algorithm without a library call, with every tensor shape written down, and know how you would test it. | "Write multi-head attention with a causal mask. Now add a KV cache." |
-| **Systems** | Explain when it works, when it fails, what it costs in FLOPs, memory and latency, and how a real company trained, deployed and evaluated it. | "Your detector misses small objects. Why, and what do you change first?" |
-
-The standards are deliberately uneven across topics; §4 below tells you exactly how
-deep to go on each.
-
-## 2. The skeleton you will see in every chapter
+## 1. The skeleton you will see in every chapter
 
 Every technical chapter follows the same eight-part structure, in the same order,
 so you always know where to look. Read it once here and you can navigate any chapter
@@ -53,31 +42,7 @@ sight:
 !!! production "Company: what they built"
     Green boxes hold a production case study with a link to the primary source.
 
-## 3. Reading modes
-
-You will not read this book linearly, and you should not. Pick the mode that matches
-your calendar.
-
-* **Cover to cover (6–9 months).** Follow the [study plan](study-plan.md). It sequences
-  the chapters so every derivation and implementation unlocks the next one and ends
-  with a small multimodal reasoning model and its full post-training pipeline.
-* **The night before.** Read only the *TL;DR, the interview card* of the chapters in
-  the loop you are facing. The [week-before checklist](study-plan.md#the-week-before-checklist)
-  tells you which ones.
-* **Coding rounds.** [Part XVI, the coding canon](../part16-coding-canon/index.md):
-  the 60 implementations, the [NumPy ↔ PyTorch cheat sheet](../part16-coding-canon/01-numpy-torch-cheatsheet.md),
-  the [shape drills](../part16-coding-canon/02-shape-drills.md), and the
-  [timed drills](../part16-coding-canon/03-timed-drills.md). Then the tests in `tests/`.
-* **ML depth rounds.** Section 2 (the math) and section 4 (the systems view) of the
-  chapters on your critical path, plus section 6 for the follow-ups.
-* **System design rounds.** [Part XVII](../part17-ml-system-design/index.md), starting
-  with [the framework](../part17-ml-system-design/00-framework.md), then the
-  [company deep dive](../part18-company-deep-dives/index.md) for the company you
-  are interviewing with.
-* **Behavioral rounds.** [What staff-level signal looks like](interview-signal.md),
-  especially the section on talking about production experience as evidence.
-
-## 4. Asymmetric depth: the four target levels
+## 2. Asymmetric depth: the four target levels
 
 You do not have the time, and the interviewer does not have the interest, for you to
 derive everything from memory. Depth is asymmetric on purpose. Every topic in the
@@ -133,7 +98,7 @@ architectures.
 | [XVII. ML system design](../part17-ml-system-design/index.md) | **A for the framework, B for each design** | You must own [the framework](../part17-ml-system-design/00-framework.md) cold; each design you should be able to reconstruct with its chapter's interview card. |
 | [XVIII. Company deep dives](../part18-company-deep-dives/index.md) | **B** | Know the business problem, the published architecture, and the trade-off they chose, for the companies on your list. |
 
-## 5. The conceptual stack
+## 3. The conceptual stack
 
 The book is organised as parts, but the *ideas* are organised as a stack. Each layer
 consumes the one below it, and everything sits on data, evaluation, distributed
@@ -180,7 +145,7 @@ physical world. Data, evaluation, distributed systems and compute
 ([Parts XIII](../part13-retrieval-eval-reliability/index.md),
 [XIV](../part14-systems/index.md)) are not a layer; they are the ground.
 
-## 6. The five pillars for this reader
+## 4. The five pillars for this reader
 
 The book's centre of mass is the engineer who has shipped perception or
 document-understanding systems and now needs to be equally fluent in the
@@ -216,7 +181,7 @@ the seams between them.
 [Part XVIII](../part18-company-deep-dives/index.md) are where the pillars are
 exercised together, in the format interviews actually use.
 
-## 7. The code package and the tests
+## 5. The code package and the tests
 
 All implementations live in one installable package, `mlbook`, under `src/`, and
 every implementation has a test under `tests/`. Nothing in a chapter is copied from a
@@ -261,7 +226,7 @@ implementation from memory in a scratch file, then run the chapter's test agains
 *your* file by importing it in place of the package's. If it passes, that item is done
 for the day. [Part XVI](../part16-coding-canon/index.md) has timed versions of this loop.
 
-## 8. The practice sandbox: what to retype by hand
+## 6. The practice sandbox: what to retype by hand
 
 Reading an implementation is not the same as being able to write it in a 45-minute
 round. The repository ships a sandbox for exactly that:
@@ -289,56 +254,3 @@ so you can practise one module at a time. Opening the repository in GitHub
 Codespaces (`.devcontainer/`) gives you the same sandbox in a browser with nothing
 to install.
 
-## 9. Running the site locally
-
-The book is a [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/) site.
-With the requirements installed:
-
-```bash
-mkdocs serve          # live-reloading preview at http://127.0.0.1:8000
-mkdocs build --strict # what CI runs: any broken link or missing page fails the build
-```
-
-Math renders through MathJax; mermaid diagrams render natively; code blocks have copy
-buttons. The continuous-integration workflow runs `pytest` first and only then builds
-and deploys the site, so a chapter whose code does not pass its test never ships.
-
-## 10. How figures and animations are produced
-
-Every static figure is generated by a script, never drawn by hand, so that you can
-regenerate it with different numbers when you want to check your understanding.
-
-* **Static figures.** A matplotlib script in `figures/<part>_<name>.py` writes
-  `docs/assets/figures/<part>_<name>.png` at 150 dpi, tight bounding box, white
-  background, default colourblind-safe `tab10` palette. Run
-  `python figures/<part>_<name>.py` from the repository root. The
-  [study plan's timeline](study-plan.md) is produced by `figures/preface_timeline.py`
-  and is a good first one to modify.
-* **Manim scenes.** Animations and their stills live in `manim/scenes/<part>_<name>.py`
-  and use [Manim Community](https://docs.manim.community/en/stable/index.html). Render a
-  still with `manim -qm -s --format=png manim/scenes/<file>.py <SceneName>`, or a GIF
-  with `manim -ql --format=gif ...`. Scenes use `Text` rather than LaTeX objects so they
-  render in an environment without a TeX installation.
-* **Mermaid.** Pipelines and data flow are drawn inline as mermaid blocks in the
-  Markdown, like the conceptual stack above; edit the source and the site re-renders.
-
-Every figure has a caption sentence in the prose saying what to look at. If a figure
-does not tell you something the prose did not, it should not be there.
-
-## 11. A note on sources
-
-The book prefers primary sources: the company's engineering blog, the arXiv abstract
-page, the official documentation, a recorded talk. When a design choice is attributed
-to a company, there is a source; when the text infers something the source only
-implies, it says "the public talk implies". Numbers (latencies, accuracies, costs) are
-cited or omitted, never invented. If you catch a chapter breaking these rules, that is
-a bug; open an issue on the repository.
-
-Two outside resources shaped the voice of this book and are worth reading alongside it:
-Andrej Karpathy's [A Recipe for Training Neural Networks](http://karpathy.github.io/2019/04/25/recipe/)
-for the *build it, look at the data, then scale it* discipline, and OpenAI's
-[Spinning Up in Deep RL](https://spinningup.openai.com/en/latest/) for the
-*derive it, then code it* discipline in Part XII. Sebastian Raschka's
-[LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) and Karpathy's
-[nanoGPT](https://github.com/karpathy/nanoGPT) are the reference points for the
-from-scratch Transformer code style in Parts V and VI.

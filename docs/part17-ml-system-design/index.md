@@ -76,6 +76,20 @@ means the TL;DR and follow-ups.
 | [OpenAI, Anthropic & DeepMind](../part18-company-deep-dives/frontier-labs.md) | 08 LLM assistant, 07 Moderation (safety classifiers) | 12 Platform (LLMOps), 02 Search |
 | [Scale AI & data engines](../part18-company-deep-dives/scale-ai-data-engines.md) | 05 AV perception (data engine), 13 Novel-object 3D detection, 12 Platform | 09 OCR, 07 Moderation |
 
+The six companies with a live loop have their own pages in
+[Part XXII](../part22-live-loops/index.md), each running this framework on that
+company's own business problem, so read the design chapter first and the company page
+second:
+
+| Company (Part XXII page) | Primary chapters | Their own design, worked |
+|---|---|---|
+| [Verkada](../part22-live-loops/01-verkada.md) | 06 Visual search, 09 OCR, 05 Perception | Plate-of-interest alerting across a camera fleet |
+| [Anduril](../part22-live-loops/02-anduril.md) | 05 AV perception, 13 Novel-object 3D detection | Counter-UAS detect, track, intercept |
+| [Uber Maps](../part22-live-loops/03-uber-maps.md) | 10 Forecasting/ETA, 12 Platform | The ETA system end to end |
+| [Niantic Spatial](../part22-live-loops/04-niantic-spatial.md) | 06 Visual search, 05 Perception | A visual positioning service for a city |
+| [Applied Intuition](../part22-live-loops/05-applied-intuition.md) | 05 AV perception, 12 Platform | Perception validation across customer programs |
+| [GM Embodied AI](../part22-live-loops/06-gm-embodied-ai.md) | 05 AV perception, 12 Platform | The fleet data engine for eyes-off driving |
+
 ## A mock-interview practice plan (three weeks)
 
 The goal is to make the *method* automatic and to have evidence ready for every

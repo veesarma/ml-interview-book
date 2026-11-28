@@ -39,7 +39,7 @@ Every week has the same four parts. Do them in this order; the order is the poin
 
 Derivations are numbered **D1–D111** and implementations **#1–#60** (the numbering of
 the canon in [Part XVI](../part16-coding-canon/index.md)). Level A/B/C/D tags follow
-the [asymmetric depth](how-to-use.md#4-asymmetric-depth-the-four-target-levels) contract:
+the [asymmetric depth](how-to-use.md#2-asymmetric-depth-the-four-target-levels) contract:
 a Level A item has to come from memory. For Level B you may keep the chapter open.
 
 ## Phase 1: Foundations (weeks 1–7)

@@ -52,7 +52,7 @@ post-training, and the retrieval chain into evaluation. They converge on #60.
 ## 2. The canon
 
 The **level** column is the depth contract from
-[asymmetric depth](../preface/how-to-use.md#4-asymmetric-depth-the-four-target-levels),
+[asymmetric depth](../preface/how-to-use.md#2-asymmetric-depth-the-four-target-levels),
 applied to the topic the item implements. Level A items you should be able to write
 with no reference at all. Level B items you may write with the chapter open the
 first two times and closed after that. Nothing in the canon is below B, because
@@ -201,7 +201,7 @@ eleven items and about four hours total.
 ## 5. The sandbox workflow
 
 The repository ships signature-only stubs of every module, described in
-[how to use this book](../preface/how-to-use.md#8-the-practice-sandbox-what-to-retype-by-hand).
+[how to use this book](../preface/how-to-use.md#6-the-practice-sandbox-what-to-retype-by-hand).
 The loop is four commands.
 
 ```bash

@@ -5,6 +5,8 @@ where each part expands in place.
 
 ## [Home](index.md)
 
+## [Start here](start-here.md)
+
 ## [Contents](contents.md)
 
 ## Preface
