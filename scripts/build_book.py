@@ -325,9 +325,13 @@ def main() -> int:
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--html", action="store_true")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--assemble-only", action="store_true",
+                    help="write the assembled markdown and stop; this is all "
+                         "scripts/build_reader.py needs, and it takes seconds "
+                         "instead of the minutes a full export costs")
     ap.add_argument("--part", default=None, help="limit to one part, e.g. part05")
     args = ap.parse_args()
-    if not (args.epub or args.pdf or args.html or args.all):
+    if not (args.epub or args.pdf or args.html or args.all or args.assemble_only):
         args.all = True
 
     BUILD.mkdir(exist_ok=True)
@@ -346,6 +350,8 @@ def main() -> int:
     src.write_text(meta + body, encoding="utf-8")
     words = len(body.split())
     print(f"  {src.relative_to(ROOT)}: {words:,} words")
+    if args.assemble_only:
+        return 0
 
     common = [
         "pandoc", str(src),
