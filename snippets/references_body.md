@@ -1,5 +1,5 @@
 This page is generated from the References section of every chapter by
-`scripts/build_references.py`. It lists 1005 distinct sources with the
+`scripts/build_references.py`. It lists 1025 distinct sources with the
 chapters that cite each one. A source appears under "Cited by title" when
 no URL for it could be verified, in which case search the exact title and venue.
 
@@ -724,11 +724,11 @@ no URL for it could be verified, in which case search the exact title and venue.
 
 ## Cited by title
 
-316 sources.
+336 sources.
 
 * Liu, Mao, Wu, Feichtenhofer, Darrell, Xie. "A ConvNet for the 2020s", CVPR 2022.  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * Bellemare, Dabney & Munos, "A Distributional Perspective on Reinforcement Learning", ICML  <br/>*Cited in: [part12](part12-rl/03-deep-rl-dqn.md)*
-* Z. Zhang, "A Flexible New Technique for Camera Calibration", IEEE TPAMI 22(11), 2000.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* Zhang, "A Flexible New Technique for Camera Calibration", IEEE TPAMI 22(11), 2000. The  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/01-frames-and-camera-geometry.md)*
 * Mirhoseini et al., "A graph placement methodology for fast chip design", *Nature* 594  <br/>*Cited in: [part12](part12-rl/01-mdp-bellman.md)*
 * C. Shannon, "A Mathematical Theory of Communication", *Bell System Technical Journal*, 1948.  <br/>*Cited in: [part01](part01-math/05-information-theory.md)*
 * Y. Nesterov, "A method for solving the convex programming problem with convergence rate $O(1/k^2)$", *Soviet Mathematics Doklady*, 1983.  <br/>*Cited in: [part01](part01-math/06-optimization.md)*
@@ -742,7 +742,7 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Vovk, Gammerman & Shafer, *Algorithmic Learning in a Random World*, Springer 2005.  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/03-uncertainty-reliability.md)*
 * L. Wasserman, *All of Statistics*, Springer, 2004.  <br/>*Cited in: [part01](part01-math/04-statistics.md)*
 * Google Research (2019). *An All-Neural On-Device Speech Recognizer*.  <br/>*Cited in: [part05](part05-sequence-transformers/01-rnn-lstm-gru.md)*
-* D. Nistér, "An Efficient Solution to the Five-Point Relative Pose Problem", IEEE TPAMI 26(6), 2004.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* D. Nistér, "An Efficient Solution to the Five-Point Relative Pose Problem", IEEE TPAMI 26(6), 2004.  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/02-two-view-geometry.md)*
 * O. Chapelle & L. Li, "An Empirical Evaluation of Thompson Sampling", NeurIPS 2011.  <br/>*Cited in: [part01](part01-math/03-probability.md)*
 * Dosovitskiy et al. "An Image is Worth 16x16 Words", ICLR 2021.  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * B. Efron & R. Tibshirani, *An Introduction to the Bootstrap*, Chapman & Hall, 1993.  <br/>*Cited in: [part01](part01-math/04-statistics.md), [part13](part13-retrieval-eval-reliability/02-evaluation.md)*
@@ -777,8 +777,10 @@ no URL for it could be verified, in which case search the exact title and venue.
 * NumPy, "Broadcasting", NumPy user guide. The three-rule statement is the one to memorise.  <br/>*Cited in: [part16](part16-coding-canon/01-numpy-torch-cheatsheet.md), [part16](part16-coding-canon/02-shape-drills.md)*
 * PyTorch, "Broadcasting semantics" and "torch.gather", official documentation.  <br/>*Cited in: [part16](part16-coding-canon/02-shape-drills.md)*
 * Brohan et al., "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic  <br/>*Cited in: [part12](part12-rl/05-imitation-learning.md)*
-* B. Triggs et al., "Bundle Adjustment: A Modern Synthesis", Vision Algorithms workshop, 1999.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* Agarwal, Snavely, Simon, Seitz and Szeliski, "Building Rome in a Day", ICCV 2009. The  <br/>*Cited in: [part21](part21-zipline-offboard/03-sfm-and-bundle-adjustment.md)*
+* B. Triggs et al., "Bundle Adjustment: A Modern Synthesis", Vision Algorithms workshop, 1999.  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/03-sfm-and-bundle-adjustment.md)*
 * Wei et al. "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
+* [Chapter 6 of this part](part21-zipline-offboard/06-evaluation-and-scaling.md), for how to evaluate and how to scale  <br/>*Cited in: [part21](part21-zipline-offboard/05-deliverability-system-design.md)*
 * Chen, Beutel, Covington, Jain, Belletti & Chi, "Top-K Off-Policy Correction for a  <br/>*Cited in: [part12](part12-rl/01-mdp-bellman.md)*
 * Chen, Kornblith, Norouzi, Hinton. "A Simple Framework for Contrastive Learning of  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * Chen, S. et al. (2023). *Extending Context Window of Large Language Models via Positional  <br/>*Cited in: [part05](part05-sequence-transformers/05-positional-encodings.md)*
@@ -807,8 +809,10 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Chi et al., "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion", RSS 2023.  <br/>*Cited in: [part12](part12-rl/05-imitation-learning.md)*
 * Lan, K. K. G., DeMets, D. L. "Discrete Sequential Boundaries for Clinical Trials." Biometrika 1983.  <br/>*Cited in: [part17](part17-ml-system-design/11-notifications-uplift-experimentation.md)*
 * A. Oppenheim and R. Schafer, *Discrete-Time Signal Processing*, for the sampling theorem and the DFT convolution theorem.  <br/>*Cited in: [part04](part04-vision/01-image-representation.md)*
+* Felzenszwalb and Huttenlocher, "Distance Transforms of Sampled Functions", *Theory of  <br/>*Cited in: [part21](part21-zipline-offboard/05-deliverability-system-design.md)*
 * van Hasselt, "Double Q-learning", NIPS 2010. The tabular version of the estimator used by  <br/>*Cited in: [part12](part12-rl/02-classical-rl.md)*
 * Wang et al., "Dueling Network Architectures for Deep Reinforcement Learning", ICML 2016.  <br/>*Cited in: [part12](part12-rl/03-deep-rl-dqn.md)*
+* Wang, Leroy, Cabon, Chidlovskii and Revaud, "DUSt3R: Geometric 3D Vision Made Easy",  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
 * Edge et al., ["From Local to Global: A Graph RAG Approach to Query-Focused  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * Ross & Bagnell, "Efficient Reductions for Imitation Learning", AISTATS 2010. The  <br/>*Cited in: [part12](part12-rl/05-imitation-learning.md)*
 * Xiao, G. et al. (2023). *Efficient Streaming Language Models with Attention Sinks*.  <br/>*Cited in: [part05](part05-sequence-transformers/05-positional-encodings.md)*
@@ -817,6 +821,7 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Carion et al. "End-to-End Object Detection with Transformers", ECCV 2020.  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * V. Lepetit, F. Moreno-Noguer, P. Fua, "EPnP: An Accurate O(n) Solution to the PnP Problem", IJCV 81(2), 2009.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
 * Es et al., ["RAGAS: Automated Evaluation of Retrieval Augmented  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
+* Zwicker, Pfister, van Baar and Gross, "EWA Splatting", IEEE TVCG 8(3), 2002. The elliptical  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
 * Raffel, C. et al. (2020). *Exploring the Limits of Transfer Learning* (T5 relative bias).  <br/>*Cited in: [part05](part05-sequence-transformers/05-positional-encodings.md)*
 * Carlini, N. et al. *Extracting Training Data from Large Language Models.* USENIX Security 2021.  <br/>*Cited in: [part15](part15-interpretability-safety/02-safety-failure-modes.md)*
 * Singh, A., Joachims, T. "Fairness of Exposure in Rankings." KDD 2018.  <br/>*Cited in: [part17](part17-ml-system-design/01-recommendation-feed-ranking.md)*
@@ -859,9 +864,10 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Hugging Face, *TRL* documentation, `PPOTrainer`.  <br/>*Cited in: [part07](part07-post-training/03-rlhf-ppo.md)*
 * Hugging Face, *TRL* documentation, `SFTTrainer` (assistant-only loss and packing options).  <br/>*Cited in: [part07](part07-post-training/01-sft.md)*
 * Mnih et al., "Human-level control through deep reinforcement learning", *Nature* 518  <br/>*Cited in: [part12](part12-rl/03-deep-rl-dqn.md)*
+* Hanley and Lippman-Hand, "If nothing goes wrong, is everything all right?", JAMA 249(13),  <br/>*Cited in: [part21](part21-zipline-offboard/06-evaluation-and-scaling.md)*
 * A. Deng, Y. Xu, R. Kohavi & T. Walker, "Improving the Sensitivity of Online Controlled Experiments by Utilizing Pre-Experiment Data", WSDM 2013.  <br/>*Cited in: [part01](part01-math/04-statistics.md)*
 * Jouppi, N. et al. *In-Datacenter Performance Analysis of a Tensor Processing Unit.* ISCA 2017.  <br/>*Cited in: [part14](part14-systems/04-hardware-memory-roofline.md)*
-* R. Hartley, "In Defense of the Eight-Point Algorithm", IEEE TPAMI 19(6), 1997.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* R. Hartley, "In Defense of the Eight-Point Algorithm", IEEE TPAMI 19(6), 1997.  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/02-two-view-geometry.md)*
 * D. MacKay, *Information Theory, Inference, and Learning Algorithms*, Cambridge University Press, 2003.  <br/>*Cited in: [part01](part01-math/05-information-theory.md)*
 * Edelman, B., Ostrovsky, M., Schwarz, M. "Internet Advertising and the Generalized Second-Price Auction." American Economic Review 2007.  <br/>*Cited in: [part17](part17-ml-system-design/03-ads-ctr-prediction.md)*
 * Liu, F. T., Ting, K. M., Zhou, Z.-H. "Isolation Forest." ICDM 2008.  <br/>*Cited in: [part17](part17-ml-system-design/04-fraud-anomaly-detection.md)*
@@ -871,6 +877,7 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Johnson, Douze & Jégou, ["Billion-scale similarity search with  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * Jouppi, N. et al. *TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with  <br/>*Cited in: [part14](part14-systems/04-hardware-memory-roofline.md)*
 * Karpukhin et al., ["Dense Passage Retrieval for Open-Domain Question  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
+* Kerbl, Kopanas, Leimkühler and Drettakis, "3D Gaussian Splatting for Real-Time Radiance  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
 * Keskar et al. "On Large-Batch Training for Deep Learning: Generalization Gap and  <br/>*Cited in: [part19](part19-breadth-review/03-deep-learning-transformers.md)*
 * Khattab & Zaharia, ["ColBERT: Efficient and Effective Passage Search via Contextualized  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * Krishnamoorthi, *Quantizing deep convolutional networks for efficient inference: a  <br/>*Cited in: [part20](part20-project-deep-dive/03-edge-perception-deep-dive.md)*
@@ -913,14 +920,16 @@ no URL for it could be verified, in which case search the exact title and venue.
 * McInerney et al., "Explore, Exploit, Explain: Personalizing Explainable Recommendations  <br/>*Cited in: [part12](part12-rl/02-classical-rl.md)*
 * Shokri, R. et al. *Membership Inference Attacks Against Machine Learning Models.* IEEE S&P 2017.  <br/>*Cited in: [part15](part15-interpretability-safety/02-safety-failure-modes.md)*
 * Carlini, N. et al. *Membership Inference Attacks From First Principles.* IEEE S&P 2022.  <br/>*Cited in: [part15](part15-interpretability-safety/02-safety-failure-modes.md)*
-* R. Hartley and A. Zisserman, *Multiple View Geometry in Computer Vision*, 2nd ed., Cambridge, 2004. The standard reference for every derivation in this chapter.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* Mildenhall, Srinivasan, Tancik, Barron, Ramamoorthi and Ng, "NeRF: Representing Scenes as  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
+* Hartley and Zisserman, *Multiple View Geometry*, appendix 6, for the sparse Levenberg-  <br/>*Cited in: [part21](part21-zipline-offboard/03-sfm-and-bundle-adjustment.md)*
+* R. Hartley and A. Zisserman, *Multiple View Geometry in Computer Vision*, 2nd ed., Cambridge, 2004. The standard reference for every derivation in this chapter.  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/01-frames-and-camera-geometry.md), [part21](part21-zipline-offboard/02-two-view-geometry.md)*
 * Nakkiran, Kaplun, Bansal, Yang, Barak, Sutskever. "Deep Double Descent: Where Bigger  <br/>*Cited in: [part19](part19-breadth-review/01-basics-losses-models.md)*
 * Narayanan, D. et al. *Efficient Large-Scale Language Model Training on GPU Clusters Using  <br/>*Cited in: [part14](part14-systems/01-distributed-training.md)*
 * Ng, Harada & Russell, "Policy invariance under reward transformations: theory and  <br/>*Cited in: [part12](part12-rl/01-mdp-bellman.md)*
 * NLLB Team (2022). *No Language Left Behind: Scaling Human-Centered Machine Translation*.  <br/>*Cited in: [part05](part05-sequence-transformers/02-seq2seq-attention.md)*
 * Northcutt, Jiang, Chuang. "Confident Learning: Estimating Uncertainty in Dataset  <br/>*Cited in: [part19](part19-breadth-review/02-evaluation-debugging.md), [part19](part19-breadth-review/05-serving-data-engines.md)*
 * Kostrikov, Nair & Levine, "Offline Reinforcement Learning with Implicit Q-Learning", ICLR  <br/>*Cited in: [part12](part12-rl/04-policy-gradients-ppo.md)*
-* Guo, Pleiss, Sun, Weinberger. "On Calibration of Modern Neural Networks", ICML 2017.  <br/>*Cited in: [part19](part19-breadth-review/02-evaluation-debugging.md)*
+* Guo, Pleiss, Sun and Weinberger, "On Calibration of Modern Neural Networks", ICML 2017.  <br/>*Cited in: [part19](part19-breadth-review/02-evaluation-debugging.md), [part21](part21-zipline-offboard/06-evaluation-and-scaling.md)*
 * Xiong, R. et al. (2020). *On Layer Normalization in the Transformer Architecture*.  <br/>*Cited in: [part05](part05-sequence-transformers/04-transformer-architectures.md), [part19](part19-breadth-review/03-deep-learning-transformers.md)*
 * R. Kohavi, A. Deng, B. Frasca, T. Walker, Y. Xu & N. Pohlmann, "Online Controlled Experiments at Large Scale", KDD 2013.  <br/>*Cited in: [part01](part01-math/04-statistics.md)*
 * Ootomo et al., ["CAGRA: Highly Parallel Graph Construction and Approximate Nearest  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
@@ -928,6 +937,13 @@ no URL for it could be verified, in which case search the exact title and venue.
 * OpenAI, "OpenAI Five" and "Dota 2 with Large Scale Deep Reinforcement Learning".  <br/>*Cited in: [part12](part12-rl/06-agents-tool-use.md)*
 * Wickramasuriya, S. L., Athanasopoulos, G., Hyndman, R. J. "Optimal Forecast Reconciliation for Hierarchical and Grouped Time Series Through Trace Minimization." JASA 2019.  <br/>*Cited in: [part17](part17-ml-system-design/10-forecasting-eta.md)*
 * Chowdhery, A. et al. (2022). *PaLM: Scaling Language Modeling with Pathways*.  <br/>*Cited in: [part05](part05-sequence-transformers/04-transformer-architectures.md)*
+* [Part IV, 3-D perception](part04-vision/07-3d-perception.md) and  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
+* [Part IV, 3-D perception](part04-vision/07-3d-perception.md), for MVS and the step from  <br/>*Cited in: [part21](part21-zipline-offboard/03-sfm-and-bundle-adjustment.md)*
+* [Part IV, geometry](part04-vision/06-geometry.md), for the same material at textbook  <br/>*Cited in: [part21](part21-zipline-offboard/01-frames-and-camera-geometry.md)*
+* [Part X, auto-labelling in production](part10-self-supervised/index.md), for the offboard  <br/>*Cited in: [part21](part21-zipline-offboard/06-evaluation-and-scaling.md)*
+* [Part XIII, uncertainty and reliability](part13-retrieval-eval-reliability/index.md), for  <br/>*Cited in: [part21](part21-zipline-offboard/05-deliverability-system-design.md)*
+* [Part XVII, ML platform, feature store and monitoring](part17-ml-system-design/12-ml-platform-feature-store-monitoring.md),  <br/>*Cited in: [part21](part21-zipline-offboard/06-evaluation-and-scaling.md)*
+* [Part XVII, perception system design](part17-ml-system-design/05-perception-system-av.md),  <br/>*Cited in: [part21](part21-zipline-offboard/05-deliverability-system-design.md)*
 * Pascanu, R., Mikolov, T. & Bengio, Y. (2013). *On the difficulty of training Recurrent Neural  <br/>*Cited in: [part05](part05-sequence-transformers/01-rnn-lstm-gru.md)*
 * Patel et al., ["ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * C. Bishop, *Pattern Recognition and Machine Learning*, Springer, 2006 (chapters 1–2; §2.3 for Gaussian conditioning).  <br/>*Cited in: [part01](part01-math/03-probability.md)*
@@ -949,9 +965,10 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Radford et al. "Learning Transferable Visual Models From Natural Language  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * Rafailov et al. "Direct Preference Optimization: Your Language Model is Secretly a  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
 * Raffel, C. et al. (2020). *Exploring the Limits of Transfer Learning with a Unified Text-to-Text  <br/>*Cited in: [part05](part05-sequence-transformers/04-transformer-architectures.md)*
+* Rahimi and colleagues and the broader slice-based evaluation literature; in this book, see  <br/>*Cited in: [part21](part21-zipline-offboard/06-evaluation-and-scaling.md)*
 * Hessel et al., "Rainbow: Combining Improvements in Deep Reinforcement Learning", AAAI  <br/>*Cited in: [part12](part12-rl/03-deep-rl-dqn.md)*
 * Rajbhandari, S. et al. *ZeRO: Memory Optimizations Toward Training Trillion Parameter  <br/>*Cited in: [part14](part14-systems/01-distributed-training.md)*
-* M. Fischler and R. Bolles, "Random Sample Consensus", Communications of the ACM 24(6), 1981.  <br/>*Cited in: [part04](part04-vision/06-geometry.md)*
+* M. Fischler and R. Bolles, "Random Sample Consensus", Communications of the ACM 24(6), 1981.  <br/>*Cited in: [part04](part04-vision/06-geometry.md), [part21](part21-zipline-offboard/02-two-view-geometry.md)*
 * Bradley, R. A. and Terry, M. E. (1952). *Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons*. Biometrika 39(3/4).  <br/>*Cited in: [part07](part07-post-training/02-reward-models.md)*
 * Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models", ICLR 2023.  <br/>*Cited in: [part12](part12-rl/06-agents-tool-use.md)*
 * Radcliffe, N. J., Surry, P. D. "Real-World Uplift Modelling with Significance-Based Uplift Trees." Stochastic Solutions white paper, 2011.  <br/>*Cited in: [part17](part17-ml-system-design/11-notifications-uplift-experimentation.md)*
@@ -990,6 +1007,7 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Patel, P. et al. *Splitwise: Efficient Generative LLM Inference Using Phase Splitting.*  <br/>*Cited in: [part14](part14-systems/03-inference-systems.md)*
 * Tramèr, F. et al. *Stealing Machine Learning Models via Prediction APIs.* USENIX Security 2016.  <br/>*Cited in: [part15](part15-interpretability-safety/02-safety-failure-modes.md)*
 * He, Y. et al. (2018). *Streaming End-to-End Speech Recognition for Mobile Devices*.  <br/>*Cited in: [part05](part05-sequence-transformers/01-rnn-lstm-gru.md)*
+* Schönberger and Frahm, "Structure-from-Motion Revisited", CVPR 2016.  <br/>*Cited in: [part21](part21-zipline-offboard/01-frames-and-camera-geometry.md), [part21](part21-zipline-offboard/02-two-view-geometry.md), [part21](part21-zipline-offboard/03-sfm-and-bundle-adjustment.md)*
 * Subramanya et al., ["DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * Sutskever, I., Vinyals, O. & Le, Q. V. (2014). *Sequence to Sequence Learning with Neural  <br/>*Cited in: [part05](part05-sequence-transformers/01-rnn-lstm-gru.md), [part05](part05-sequence-transformers/02-seq2seq-attention.md)*
 * Sutton & Barto, 2nd ed., chapter 11 for the triad and Baird's counterexample.  <br/>*Cited in: [part12](part12-rl/03-deep-rl-dqn.md)*
@@ -1030,6 +1048,7 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Zou, A. et al. *Universal and Transferable Adversarial Attacks on Aligned Language Models.* 2023.  <br/>*Cited in: [part15](part15-interpretability-safety/02-safety-failure-modes.md)*
 * Press, O. & Wolf, L. (2017). *Using the Output Embedding to Improve Language Models*.  <br/>*Cited in: [part05](part05-sequence-transformers/04-transformer-architectures.md)*
 * Liu, Li, Wu, Lee. "Visual Instruction Tuning", NeurIPS 2023.  <br/>*Cited in: [part19](part19-breadth-review/04-llms-multimodal.md)*
+* Wang, Chen, Karaev, Vedaldi, Rupprecht and Novotny, "VGGT: Visual Geometry Grounded  <br/>*Cited in: [part21](part21-zipline-offboard/04-learned-3d-and-splats.md)*
 * Weaviate, Milvus and Pinecone documentation pages on filtered vector search (titles:  <br/>*Cited in: [part13](part13-retrieval-eval-reliability/01-retrieval-and-rag.md)*
 * Roman Solovyev, Weimin Wang and Tatiana Gabruseva. "Weighted Boxes Fusion: Ensembling boxes from different object detection models." Image and Vision Computing, 2021.  <br/>*Cited in: [part11](part11-perception-autonomy/03-sensor-fusion.md)*
 * [What staff-level signal looks like](preface/interview-signal.md), this book, for the  <br/>*Cited in: [part20](part20-project-deep-dive/01-carl-framework.md)*
@@ -1042,4 +1061,5 @@ no URL for it could be verified, in which case search the exact title and venue.
 * Zhang, Bengio, Hardt, Recht, Vinyals. "Understanding deep learning requires  <br/>*Cited in: [part19](part19-breadth-review/01-basics-losses-models.md)*
 * Zhao, Kumar, Levine & Finn, "Learning Fine-Grained Bimanual Manipulation with Low-Cost  <br/>*Cited in: [part12](part12-rl/05-imitation-learning.md)*
 * Zhong, Y. et al. *DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large  <br/>*Cited in: [part14](part14-systems/03-inference-systems.md)*
+* Zipline Platform 2 coverage:  <br/>*Cited in: [part21](part21-zipline-offboard/05-deliverability-system-design.md)*
 
