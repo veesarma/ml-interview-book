@@ -11,7 +11,7 @@ half a million words and you are never meant to read all of it.
 | **Interview in 2 weeks** | [The 8-week plan, compressed](preface/study-plan.md#the-8-week-i-have-an-interview-soon-variant), plus the round-by-round routes below. | 20–30 h |
 | **Relearning after time away** | [Part I](part01-math/index.md) and [Part III](part03-neural-nets/index.md), reading only §1 "See it first" and §2 "Build the intuition" of each chapter. Skip the algebra on the first pass; it is in [Part XXIII](part23-derivations/index.md) when you want it. | a weekend |
 | **Starting from scratch, months available** | The [study plan](preface/study-plan.md). | 6–9 months |
-| **I need one specific thing** | [Full contents](contents.md), or the [references](references.md) if you are chasing a source. | minutes |
+| **I need one specific thing** | The [concept index](concept-index.md): it says which page *derives* a concept and which pages only apply it. Otherwise [full contents](contents.md), or the [references](references.md) if you are chasing a source. | minutes |
 
 ## Routes by round type
 
@@ -96,6 +96,10 @@ means.
 The long derivations are not in the chapters. They are in
 [Part XXIII](part23-derivations/index.md), linked from the boxed result they prove, so
 a chapter stays readable and the proof stays available.
+
+A concept is derived in exactly one chapter and then restated wherever it is used,
+briefly and in context. The [concept index](concept-index.md) says which page is which,
+so you never re-read a three-line restatement hoping it was the full treatment.
 
 ## Running the code
 

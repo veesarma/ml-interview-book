@@ -36,7 +36,11 @@ BUILD = ROOT / "build"
 TITLE = "The ML Interview Book"
 SUBTITLE = "From first principles to the frontier, for staff-level ML interviews"
 
-NAV_ENTRY = re.compile(r"^(\s*)-\s+(?:(.+?):\s*)?((?:preface|part\d\d|references|index)[^\s]*\.md)\s*$")
+# The nav is curated, so the only reason to filter here is to keep site-only pages
+# (contents.md duplicates the generated table of contents) out of the book.
+NAV_ENTRY = re.compile(
+    r"^(\s*)-\s+(?:(.+?):\s*)?"
+    r"((?:preface|part\d\d|references|index|start-here|concept-index)[^\s]*\.md)\s*$")
 PART_HEADING = re.compile(r"^(\s*)-\s+([IVXL]+\.[^:]*|Preface|Home|References):\s*$")
 SNIPPET = re.compile(r'^(\s*)--8<--\s*"([^"]+)"\s*$')
 ADMONITION = re.compile(r'^(\s*)(?:!!!|\?\?\?\+?)\s+([\w-]+)(?:\s+"([^"]*)")?\s*$')

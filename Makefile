@@ -26,6 +26,9 @@ references:
 contents:
 	python scripts/build_contents.py
 
+concept-index:
+	@python3 scripts/build_concept_index.py
+
 visuals:
 	@python3 scripts/build_visuals.py
 

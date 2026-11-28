@@ -7,6 +7,8 @@ where each part expands in place.
 
 ## [Start here](start-here.md)
 
+## [Concept index](concept-index.md)
+
 ## [Contents](contents.md)
 
 ## Preface
