@@ -26,43 +26,68 @@ every technique is grounded in *when to use it, when not to, and who used it in 
 - 5–10 bullets. The equations, the shapes, the one-line trade-offs, the production users.
   This is what the reader re-reads the morning of the interview.
 
-## 1. Intuition first
-First principles. A concrete tiny example (numbers, a 2×3 matrix, a 4-token sequence).
-Build the mental model *before* the general formula. Use a figure or mermaid diagram here.
+## 1. See it first
+A picture before a symbol. Open with an animation (`--8<-- "snippets/anim/<slug>.md"`),
+a figure, or a mermaid diagram, then two or three sentences saying what to look at.
+**No algebra in this section.** The reader may be meeting this topic for the first time
+or returning to it after two years; either way the first thing they get is something
+they can see. Point at specific panels of the storyboard ("panel 4 and panel 5 are the
+whole of learning-rate tuning") so the figure is read rather than skipped.
 
-## 2. The math
-Derivations without gaps. Box the results the reader must reproduce at a whiteboard:
+## 2. Build the intuition
+A concrete tiny example with real numbers: a 2×3 matrix, a 4-token sequence, three
+classes. Work it by hand. The general formula comes *after* the reader has seen one
+instance of it be true, never before.
+
+## 3. The idea, stated
+The results, boxed, with no derivation around them:
 $$\boxed{\;\nabla_z L = p - y\;}$$
-State assumptions. After each derivation, say in one sentence what it *means*.
+State the assumptions and say in one sentence what each result *means* and what it
+costs you when it fails. Where the derivation matters, link it:
+`[Derivation](../part23-derivations/01-math.md#d-softmax-gradient)`.
 
-## 3. Implementation
+**The long algebra belongs in Part XXIII**, not here. A chapter proves nothing it can
+state and cite; it keeps only the two or three lines a reader would reproduce at a
+whiteboard. This is the rule that keeps a chapter readable at 7am on the day of an
+interview, and the appendix is what keeps the book comprehensive anyway.
+
+## 4. Implementation
 Code from `src/mlbook/...`, shown inline **with a shape comment on every tensor line**,
 then explained paragraph by paragraph. Then a short "how you'd test it" block.
 NumPy for foundations (Parts I–III, classical ML, optimizers), PyTorch where autograd,
 batching or GPUs matter (Part IV onward). When both are instructive, show both under
 `=== "NumPy"` / `=== "PyTorch"` content tabs.
 
-## 4. Systems view: cost, failure modes, trade-offs
+## 5. Systems view: cost, failure modes, trade-offs
 FLOPs, memory, latency, data requirements. When it works, when it breaks.
 A **"when to use what"** table with a decision rule, not a feature list.
 
-## 5. In production
+## 6. In production
 2–5 real case studies. For each: company, what they built, *why they chose it*
 (the trade-off), and a **link to the primary source** (engineering blog post, paper,
 or talk). See §4 on links. Use the `production` admonition.
 
-## 6. Interview questions and strong answers
+## 7. Interview questions and strong answers
 5–10 questions, each with a model answer that shows *reasoning and trade-offs*
 (not a list of facts). Include at least one "staff-level follow-up" per question.
 Use the `interview` admonition.
 
-## 7. Exercises
+## 8. Exercises
 3–8 exercises graded ★ / ★★ / ★★★. Solutions inside collapsible `??? success "Solution"` blocks.
 At least one exercise must be a coding exercise with a runnable check.
+
+## Where the math lives
+One line pointing at this chapter's derivations in Part XXIII, so a reader who wants
+the proof knows exactly where it is.
 
 ## References
 Papers (with arXiv IDs), blog posts, talks. Every link verified (§4).
 ```
+
+### Visual-first, in one sentence
+
+If a reader who has not seen the topic in two years cannot get the shape of the idea
+from your first screen without reading a single symbol, the chapter opens wrong.
 
 Chapter length: aim for 2,500–6,000 words of prose plus code. Depth beats breadth;
 never pad. The reader should be able to *teach* the topic after reading.
@@ -147,11 +172,29 @@ silently leave unrecorded never gets one.
   colorblind-safe palette: use `plt.rcParams["axes.prop_cycle"]` default tab10).
   Run the script and commit the PNG. Reference as
   `![alt](../assets/figures/<part>_<name>.png){ width="640" }`.
-* Manim scenes: `manim/scenes/<part>_<name>.py`. **Use `Text`, not `MathTex`/`Tex`
-  (no LaTeX in the build environment).** Render a still with
-  `manim -qm -s --format=png manim/scenes/<file>.py <SceneName>` and copy the PNG to
-  `docs/assets/figures/`. If a GIF adds real value:
-  `manim -ql --format=gif ...` and keep it under 2 MB.
+* Animations: a manim scene in `manim/scenes/<part>_<name>.py` inheriting `BookScene`
+  from `_style.py`, which sets the white background and the same tab10 palette the
+  matplotlib figures use. **LaTeX is installed, so use `MathTex`**, not unicode in
+  `Text`. Declare the scene in a module-level `ANIMATIONS` dict and build with
+  `make visuals`. One scene produces three things:
+
+  | Output | Path | Used by |
+  |---|---|---|
+  | Clip | `docs/assets/anim/<slug>.mp4` | website, hosted reader |
+  | Storyboard | `docs/assets/figures/<slug>.png` | EPUB, PDF, copying into notes |
+  | Include | `snippets/anim/<slug>.md` | the chapter, in one line |
+
+  Call `self.mark("what this beat shows")` whenever a frame has settled, and set
+  `"beats": "auto"`. The scene then reports its own storyboard timestamps, which is
+  the difference between six distinct panels and three duplicates.
+
+  Embed with `--8<-- "snippets/anim/<slug>.md"`. The web gets a `<video>` with the
+  storyboard as its poster; the EPUB and PDF get the storyboard image, because a
+  video prints as nothing.
+
+* **Every animation must survive being printed.** The storyboard is not a fallback,
+  it is the figure a reader copies into their notes, so the beats have to tell the
+  story on their own, in order, without the motion.
 * Mermaid for pipelines and data flow (renders natively):
   ```mermaid
   flowchart LR

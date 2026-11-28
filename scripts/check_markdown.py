@@ -136,8 +136,11 @@ def check(path: Path) -> list[str]:
         if not target.exists():
             problems.append(f"figure missing: {ref}")
 
-    # 7. mandatory sections in numbered chapters
-    if re.match(r"^\d\d-", path.name) and "part1" not in path.parent.name[:5]:
+    # 7. mandatory sections in numbered chapters.
+    # The derivations appendix is reference material, not a chapter: it is a list
+    # of proofs, so it has no TL;DR, no implementation and no interview questions.
+    appendix = path.parent.name.startswith("part23")
+    if re.match(r"^\d\d-", path.name) and "part1" not in path.parent.name[:5] and not appendix:
         missing = [s for s in MANDATORY if s not in text]
         if len(missing) > 3:
             problems.append(f"missing chapter sections: {', '.join(missing)}")

@@ -21,7 +21,27 @@
 - LoRA: $W_0 + BA$ with $B \in \R^{d\times r}, A\in\R^{r\times k}$, $r \ll \min(d,k)$; $r(d+k)$ parameters instead of $dk$. Netflix-Prize-style recommenders are the same idea on the user–item matrix.
 - In production: SVD/matrix factorisation for recommender compression (Netflix Prize), LoRA for adapter fine-tuning (Microsoft), spectral normalisation for stable GAN discriminators, PSD covariance propagation in Kalman-filter trackers (SORT / AB3DMOT).
 
-## 1. Intuition first
+## 1. See it first
+
+A matrix is not a box of numbers. It is a thing you *do* to space: it bends the grid,
+it changes areas by a fixed factor, and almost every direction comes out pointing
+somewhere new. Almost.
+
+--8<-- "snippets/anim/part01_linear_map.md"
+
+Three things to take from the panels, in order. Panel 2: the grid lines stay straight
+and evenly spaced, which is the entire content of the word *linear*. Panel 3: the unit
+square became a parallelogram of area $2.50$, and that number is $\det A$, so the
+determinant is not a formula to memorise, it is the factor by which the map scales
+area. Panels 4 and 5: a generic vector $u$ comes out rotated, but the orange vector
+comes out on exactly the same line it started on, only longer. Those special
+directions are the eigenvectors, and the stretch factors are the eigenvalues.
+
+Everything else in this chapter is that picture, written down carefully and extended
+to rectangles, to high dimensions, and to the case where the matrix is data rather
+than a transformation.
+
+## 2. Build the intuition
 
 Take a tiny example you can hold in your head. Two data points in three features:
 
@@ -61,9 +81,9 @@ the minimum-norm least-squares solution $A^+ y$.
 residual is orthogonal to $u$. Right: least squares is the same picture one dimension up, $Xw^\star$
 is the closest point in $\mathrm{col}(X)$ to $y$, and $y - Xw^\star$ is orthogonal to the whole plane.*
 
-## 2. The math
+## 3. The idea, stated
 
-### 2.1 Projections and the normal equations
+### 3.1 Projections and the normal equations
 
 The projection of $v$ onto the line spanned by $u$ is the point $cu$ minimising $\norm{v - cu}^2$.
 Setting the derivative in $c$ to zero: $-2u^\top(v - cu) = 0 \Rightarrow c = u^\top v / u^\top u$.
@@ -97,7 +117,7 @@ It is PSD because $z^\top G z = \norm{X^\top z}^2 \ge 0$. Kernel matrices in
 [Part II](../part02-classical/07-kernel-methods-svm.md) are Gram matrices in a feature space; the
 attention score matrix $QK^\top$ is a Gram matrix between two *different* sets of vectors.
 
-### 2.2 Norms
+### 3.2 Norms
 
 | Norm | Definition | What it measures | Where it appears |
 |---|---|---|---|
@@ -112,7 +132,7 @@ $\norm{f(x) - f(y)} \le \prod_\ell \sigma_1(W_\ell)\,\norm{x - y}$. If every lay
 value is $1.1$, forty layers amplify by $45\times$; that is the mechanism behind exploding activations
 and the reason spectral normalisation divides each $W$ by its $\sigma_1$ estimated by power iteration.
 
-### 2.3 Eigen-decomposition, PSD matrices, quadratic forms
+### 3.3 Eigen-decomposition, PSD matrices, quadratic forms
 
 $Av = \lambda v$ with $v \ne 0$. For a real **symmetric** $A$, the spectral theorem gives
 $A = Q\Lambda Q^\top$ with orthonormal eigenvectors and real eigenvalues. The quadratic form
@@ -140,13 +160,14 @@ scale factor of the map, $\log\det\Sigma$ is what appears in the Gaussian log-de
 *Sample covariance of 600 points. The eigenvectors point along the principal axes of the $1\sigma$ /
 $2\sigma$ ellipses, and the eigenvalues are the variances along those axes.*
 
-### 2.4 SVD and low-rank approximation
+### 3.4 SVD and low-rank approximation
 
 Any $A \in \R^{m\times n}$ factors as $A = U\Sigma V^\top$ with $U \in \R^{m\times r}$, $V\in\R^{n\times r}$
 orthonormal columns, $\Sigma = \diag(\sigma_1 \ge \cdots \ge \sigma_r > 0)$, $r = \mathrm{rank}\,A$.
 Geometrically: rotate the input ($V^\top$), scale each axis ($\Sigma$), rotate into the output space ($U$).
 The connection to eigenvalues: $A^\top A = V\Sigma^2 V^\top$ and $AA^\top = U\Sigma^2 U^\top$, so
 singular values are square roots of the eigenvalues of the (PSD) Gram matrices.
+[Derivation](../part23-derivations/01-math.md#d-svd).
 
 ![SVD as rotate → scale → rotate](../assets/figures/part01_svd_rotate_scale_rotate.png){ width="720" }
 
@@ -168,7 +189,7 @@ compress a weight or embedding matrix to rank $k$, the truncated SVD is optimal,
 tail tells you exactly what you lose. The pseudoinverse is $A^+ = V\Sigma^{-1}U^\top$ (inverting only
 the non-zero singular values), which is why `pseudoinverse_svd` below thresholds small $\sigma_i$.
 
-### 2.5 PCA, derived twice
+### 3.5 PCA, derived twice
 
 Centre the data: $X_c = X - \bar{x}$, $\Sigma = X_c^\top X_c/(N-1) \in \R^{d\times d}$. The first
 principal direction maximises the variance of the projection $X_c w$:
@@ -196,7 +217,7 @@ form $\Sigma$, a thin SVD of $X_c$ (cost $O(Nd^2)$) is more numerically stable t
 $X_c^\top X_c$, whose condition number is the *square* of $X_c$'s. Both routes are implemented and tested
 to agree below.
 
-### 2.6 Attention is a sequence of matrix operations
+### 3.6 Attention is a sequence of matrix operations
 
 With $Q, K \in \R^{T\times d_k}$ and $V \in \R^{T\times d_v}$:
 
@@ -224,7 +245,7 @@ The full derivation with masks and multiple heads is in
 [attention mathematics](../part05-sequence-transformers/03-attention-mathematics.md); here the point is
 that nothing in attention is more exotic than a Gram matrix, a row normalisation and a weighted average.
 
-### 2.7 Low rank in practice: LoRA
+### 3.7 Low rank in practice: LoRA
 
 Fine-tuning changes $W_0 \in \R^{d\times k}$ by $\Delta W$. LoRA's hypothesis is that $\Delta W$ has low
 *intrinsic* rank, so parameterise $\Delta W = BA$, $B \in \R^{d\times r}$, $A \in \R^{r\times k}$, $r \ll d, k$.
@@ -234,14 +255,14 @@ you can merge $W_0 + BA$ so there is no extra latency. Eckart–Young tells you 
 true update's singular values decay slowly, a rank-$r$ adapter leaves $\sum_{i>r}\sigma_i^2$ of it on the
 table. Details and the empirical picture are in [fine-tuning & LoRA](../part06-llm-training/06-fine-tuning-lora.md).
 
-### 2.8 Kronecker and tensor products
+### 3.8 Kronecker and tensor products
 
 $(A \otimes B)$ has blocks $A_{ij} B$. The key identity is $\mathrm{vec}(AXB) = (B^\top \otimes A)\,\mathrm{vec}(X)$,
 which turns a matrix equation into a linear system on the flattened matrix. That is how one writes the
 Hessian of a linear layer's weights, and how K-FAC and Shampoo ([chapter 06](06-optimization.md))
 approximate curvature as a Kronecker product of two small matrices instead of one enormous one.
 
-## 3. Implementation
+## 4. Implementation
 
 All functions are in `src/mlbook/math/linalg.py`. The normal equations and the projection matrix:
 
@@ -350,7 +371,7 @@ pytest tests/test_math_linalg.py -k "normal_equations or projection_matrix or pc
 
 Each symbol has its own `test_<symbol>` function, so `pytest tests/test_math_linalg.py -k pca_svd -q` targets one.
 
-## 4. Systems view: cost, failure modes, trade-offs
+## 5. Systems view: cost, failure modes, trade-offs
 
 **FLOPs.** Matmul $(m\times k)(k\times n)$ costs $2mkn$ FLOPs. Solving $X^\top X w = X^\top y$: $O(Nd^2)$ to
 form $X^\top X$, $O(d^3)$ to factor. Thin SVD of $N\times d$: $O(Nd^2)$. Full eigendecomposition of
@@ -386,7 +407,7 @@ takes $O(\kappa)$ iterations ([chapter 06](06-optimization.md)).
 | Is this matrix PSD? | Cholesky attempt (fails iff not PD) | Cheaper than computing eigenvalues |
 | Lipschitz / stability of a layer | Spectral norm via power iteration | One iteration per step suffices in training |
 
-## 5. In production
+## 6. In production
 
 !!! production "Netflix Prize: matrix factorisation for recommendation"
     Koren, Bell & Volinsky, "Matrix Factorization Techniques for Recommender Systems", *IEEE Computer*, 2009.
@@ -427,7 +448,7 @@ takes $O(\kappa)$ iterations ([chapter 06](06-optimization.md)).
     These baselines are the reference trackers on KITTI and nuScenes and the starting point of most AV
     tracking modules ([Part XI](../part11-perception-autonomy/04-tracking.md)).
 
-## 6. Interview questions and strong answers
+## 7. Interview questions and strong answers
 
 !!! interview "When is $X^\top X$ invertible, and what do you do when it is not?"
     Invertible iff $X$ has full column rank (linearly independent features, needs $N \ge d$). If not,
@@ -489,7 +510,7 @@ takes $O(\kappa)$ iterations ([chapter 06](06-optimization.md)).
     changes when $\Phi$ lives on eight GPUs?* Each matvec is an all-reduce of a $d$-vector; this is the
     communication pattern of distributed PCA and of Shampoo's preconditioner updates.
 
-## 7. Exercises
+## 8. Exercises
 
 **★ 1.** Show that $P = X(X^\top X)^{-1}X^\top$ satisfies $P^2 = P$ and $P^\top = P$, and that $I - P$ projects onto the orthogonal complement.
 
@@ -562,6 +583,13 @@ takes $O(\kappa)$ iterations ([chapter 06](06-optimization.md)).
     assert np.allclose(mu_c, mu_p + K @ (z - H @ mu_p))
     assert np.allclose(P_c, (np.eye(n) - K @ H) @ P_p)
     ```
+
+## Where the math lives
+
+The two proofs this chapter leans on are in the appendix, stated in full with their
+assumptions: [the SVD](../part23-derivations/01-math.md#d-svd) and
+[the spectral theorem](../part23-derivations/01-math.md#d-eigen). Read them when a
+boxed result here makes you ask why it is true; skip them the morning of an interview.
 
 ## References
 

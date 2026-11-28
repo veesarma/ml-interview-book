@@ -219,4 +219,8 @@ where each part expands in place.
 - [Applied Intuition](part22-live-loops/05-applied-intuition.md)
 - [GM Embodied AI](part22-live-loops/06-gm-embodied-ai.md)
 
+## [XXIII. Derivations (appendix)](part23-derivations/index.md)
+
+- [Mathematics](part23-derivations/01-math.md)
+
 ## [References](references.md)

@@ -35,6 +35,8 @@ Panel 4 and panel 5 are the whole of learning-rate tuning. Same rule, same start
 point, one number changed: $\eta = 0.45$ walks in, $\eta = 2.4$ walks out. Panel 6 says
 exactly where the boundary is, and §2 derives it.
 
+## 2. Build the intuition
+
 Now the version with the detail that makes it hard. Take the anisotropic quadratic
 
 $$
@@ -59,9 +61,9 @@ equalise the per-coordinate scale and go almost straight in. Right: Rosenbrock's
 steps, the largest stable step for SGD/momentum crawls along the floor, while Adam's per-coordinate scaling
 reaches $(1,1)$. Dots mark the final iterate.*
 
-## 2. The math
+## 3. The idea, stated
 
-### 2.1 Convexity, minima, saddles
+### 3.1 Convexity, minima, saddles
 
 $f$ is convex if $f(\alpha x + (1-\alpha)y) \le \alpha f(x) + (1-\alpha)f(y)$; equivalently (twice differentiable)
 $H \succeq 0$ everywhere. For convex $f$, $\nabla f(x) = 0 \Rightarrow x$ is a global minimum, and gradient
@@ -77,7 +79,7 @@ you get stuck on a *plateau* around a saddle, where $\norm{g}$ is small and prog
 and momentum are what carry you off; the negative-curvature direction is an escape route that SGD finds
 stochastically.
 
-### 2.2 Conditioning: why one learning rate is never right
+### 3.2 Conditioning: why one learning rate is never right
 
 For $f(x) = \tfrac12 x^\top Hx$ with $H = Q\Lambda Q^\top$, GD gives $x_{t+1} = (I - \eta H)x_t$, so in the
 eigenbasis each coordinate evolves as $(1 - \eta\lambda_i)^t$. Stability needs $|1 - \eta\lambda_i| < 1$ for
@@ -94,7 +96,7 @@ layers, better initialisation, residual connections (which keep the Jacobian nea
 preconditioners. Momentum improves the dependence to $O(\sqrt\kappa)$, a quadratic speedup, which is why
 every serious recipe uses it. Newton's method would make $\kappa = 1$ but costs $O(d^3)$.
 
-### 2.3 SGD and why noise helps
+### 3.3 SGD and why noise helps
 
 With $N$ examples, the full gradient is $g = \frac1N\sum_i g_i$. A minibatch of size $B$ sampled uniformly gives
 $\hat g = \frac1B\sum_{i\in\mathcal B}g_i$ with $\E[\hat g] = g$ (unbiased) and
@@ -112,7 +114,7 @@ Noise is not purely a cost:
 $k$ to keep $\eta/B$ fixed; this holds up to a few thousand examples per batch and requires a **gradual warmup**
 because the rule's justification ($\theta$ changes little within $k$ steps) fails when weights move fast.
 
-### 2.4 Momentum and Nesterov
+### 3.4 Momentum and Nesterov
 
 $$
 v_t = \mu v_{t-1} + g_t, \qquad \theta_t = \theta_{t-1} - \eta v_t .
@@ -134,7 +136,7 @@ $$
 which is what `torch.optim.SGD(nesterov=True)` and `Nesterov` below compute. It buys a constant factor on
 convex problems and a small, inconsistent gain on deep nets.
 
-### 2.5 AdaGrad → RMSProp → Adam, with bias correction derived
+### 3.5 AdaGrad → RMSProp → Adam, with bias correction derived
 
 **AdaGrad.** $G_t = \sum_{k\le t}g_k^2$ (elementwise), $\theta \leftarrow \theta - \eta\,g/(\sqrt{G}+\epsilon)$.
 Per-coordinate scaling, strong theory for sparse convex problems, and a fatal flaw for deep learning: $G$ only
@@ -182,7 +184,7 @@ variance window: $0.999$ averages $\sim 1000$ steps, which is too slow to react 
 spikes, data-distribution changes at a curriculum boundary); **LLM training overwhelmingly uses $\beta_2 = 0.95$**,
 a $\sim 20$-step window, trading some smoothness for responsiveness.
 
-### 2.6 Weight decay: why AdamW ≠ Adam + L2
+### 3.6 Weight decay: why AdamW ≠ Adam + L2
 
 Two ways to shrink weights:
 
@@ -211,7 +213,7 @@ $\eta\lambda$, if you change the schedule, the total decay changes, which is why
 but **not** to biases, LayerNorm/RMSNorm gains, or embeddings in many recipes (decaying a norm gain shifts the
 function in a way decay was never meant to).
 
-### 2.7 Learning-rate schedules
+### 3.7 Learning-rate schedules
 
 ![LR schedules used in LLM training reports](../assets/figures/part01_lr_schedules.png){ width="680" }
 
@@ -240,7 +242,7 @@ horizon-free like WSD but decaying continuously.
 
 **Step decay** ($\times 0.1$ at fixed epochs) remains standard in classical vision recipes.
 
-### 2.8 Gradient clipping
+### 3.8 Gradient clipping
 
 Global-norm clipping computes $\norm{g} = \sqrt{\sum_\ell\norm{g_\ell}^2}$ over **all** parameters concatenated, and
 rescales every tensor by $\min(1, c/\norm{g})$:
@@ -257,7 +259,7 @@ gradient is $100\times$ typical. **Log the pre-clip norm every step**: a healthy
 occasional spikes; a run about to diverge shows the norm climbing over hundreds of steps. If clipping engages on
 most steps, your LR is too high or your data has a problem, clipping is a seatbelt, not a steering wheel.
 
-### 2.9 Modern practice: $\mu$P, Muon, Shampoo
+### 3.9 Modern practice: $\mu$P, Muon, Shampoo
 
 **$\mu$P (Maximal Update Parametrization)** (Yang & Hu, ICML 2021; Yang et al., "Tensor Programs V", 2022)
 re-parameterises initialisation scales and per-layer learning rates so that the *optimal* LR is invariant to model
@@ -276,7 +278,7 @@ step rather than a coordinate-wise one, and has been reported to reduce wall-clo
 LLM pretraining, with Adam retained for embeddings, the LM head and 1-D parameters. Know the one-line idea: *Adam
 normalises per coordinate; Muon normalises per singular direction.*
 
-## 3. Implementation
+## 4. Implementation
 
 All optimizers share one interface in `src/mlbook/optim/optimizers.py`: construct with a list of parameter arrays,
 call `step(grads)` with a matching list, parameters update **in place**.
@@ -454,7 +456,7 @@ pytest tests/test_optim_schedules.py tests/test_optim_clipping.py -q
 Each optimizer has its own `test_<name>` function (`-k sgd`, `-k momentum`, `-k nesterov`, `-k adagrad`,
 `-k rmsprop`, `-k adam`, `-k adamw`), so you can practise one at a time.
 
-## 4. Systems view: cost, failure modes, trade-offs
+## 5. Systems view: cost, failure modes, trade-offs
 
 **Memory.** Optimizer state per parameter: SGD $0$, momentum $1\times$, Adam/AdamW $2\times$ (plus the fp32 master
 copy in mixed precision). For a 7B model: weights 14 GB (bf16), master weights 28 GB, Adam states 56 GB (fp32) →
@@ -490,7 +492,7 @@ step, negligible FLOPs but non-trivial time at scale (a few percent), which is w
 | Known budget, single run | Warmup + cosine to $10\%$ | Best-understood, best-tuned shape |
 | LR transfer across scales | $\mu$P | Tune small, run big |
 
-## 5. In production
+## 6. In production
 
 !!! production "Meta: Llama 2's optimizer block"
     H. Touvron et al., "Llama 2: Open Foundation and Fine-Tuned Chat Models", 2023 ([arXiv:2307.09288](https://arxiv.org/abs/2307.09288)). The
@@ -538,7 +540,7 @@ step, negligible FLOPs but non-trivial time at scale (a few percent), which is w
     Read together, they are the cleanest example in ML of "a one-line change to an update rule, justified by an
     analysis of what the rule actually does to each coordinate".
 
-## 6. Interview questions and strong answers
+## 7. Interview questions and strong answers
 
 !!! interview "Derive Adam's bias correction. What breaks without it?"
     $m_t = (1-\beta_1)\sum_{k\le t}\beta_1^{t-k}g_k$, so for stationary gradients $\E[m_t] = \E[g](1-\beta_1^t)$ by
@@ -606,7 +608,7 @@ step, negligible FLOPs but non-trivial time at scale (a few percent), which is w
     moments, Muon by orthogonalising the momentum matrix. Both report wall-clock wins on LLM pretraining; both add
     implementation and distributed complexity, and both typically keep Adam for 1-D parameters and embeddings.
 
-## 7. Exercises
+## 8. Exercises
 
 **★ 1.** For $f(x) = \tfrac12 x^\top Hx$ with $H = \diag(1, 25)$, find the largest stable GD learning rate and the
 number of steps to reduce the $x_1$ error by $10\times$ at that rate.
@@ -696,6 +698,15 @@ correct place to clip when accumulating $k$ micro-batches.
 
 ??? success "Solution"
     Accumulation sums (or averages) micro-batch gradients to form one effective-batch gradient, then steps. Clipping must be applied **once, to the accumulated gradient, immediately before the optimizer step**, clipping each micro-batch separately caps each partial sum and therefore changes the effective batch's direction (it is no longer proportional to the true large-batch gradient, and the cap depends on $k$). If you average rather than sum the micro-batches, the clip threshold has the same meaning as in a single large batch; if you sum without dividing by $k$, the norm is $k\times$ larger and a fixed $c = 1.0$ effectively clips $k\times$ harder. The same reasoning applies in DDP: clip after the all-reduce, not before.
+
+## Where the math lives
+
+Three derivations behind this chapter are in the appendix:
+[the convergence condition on a quadratic](../part23-derivations/01-math.md#d-gd-convergence),
+which is where $\eta < 2/L$ comes from and why the condition number sets the rate;
+[Adam's bias correction](../part23-derivations/01-math.md#d-adam-bias), including why
+the asymmetry between $\beta_1$ and $\beta_2$ is the dangerous part; and
+[why AdamW is not Adam plus L2](../part23-derivations/01-math.md#d-adamw).
 
 ## References
 
